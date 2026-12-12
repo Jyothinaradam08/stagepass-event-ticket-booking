@@ -10,6 +10,7 @@ import {
   searchEventsHandler,
   updateEventHandler,
 } from './events.controller';
+import { bookTicketsHandler } from '../bookings/bookings.controller';
 
 const router = Router();
 
@@ -19,6 +20,7 @@ router.get('/', listEventsHandler);
 router.get('/search', searchEventsHandler);
 router.get('/:id', getEventByIdHandler);
 
+router.post('/:id/book', bookTicketsHandler);
 router.post('/', requireRole(Role.ADMIN), createEventHandler);
 router.put('/:id', requireRole(Role.ADMIN), updateEventHandler);
 router.delete('/:id', requireRole(Role.ADMIN), deleteEventHandler);
