@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { Role } from '@prisma/client';
+import { getRouteParam } from '../../utils/request';
 import {
   addEventSeats,
   createEvent,
@@ -65,7 +66,7 @@ export async function getEventByIdHandler(
   next: NextFunction,
 ): Promise<void> {
   try {
-    const event = await getEventById(req.params.id);
+    const event = await getEventById(getRouteParam(req, 'id'));
     res.status(200).json({ event });
   } catch (error) {
     next(error);
@@ -79,7 +80,7 @@ export async function updateEventHandler(
 ): Promise<void> {
   try {
     const input = updateEventSchema.parse(req.body);
-    const event = await updateEvent(req.params.id, input);
+    const event = await updateEvent(getRouteParam(req, 'id'), input);
     res.status(200).json({ event });
   } catch (error) {
     next(error);
@@ -92,7 +93,7 @@ export async function deleteEventHandler(
   next: NextFunction,
 ): Promise<void> {
   try {
-    await deleteEvent(req.params.id);
+    await deleteEvent(getRouteParam(req, 'id'));
     res.status(200).json({ message: 'Event deleted successfully' });
   } catch (error) {
     next(error);
@@ -106,7 +107,7 @@ export async function addSeatsHandler(
 ): Promise<void> {
   try {
     const { seats } = addSeatsSchema.parse(req.body);
-    const event = await addEventSeats(req.params.id, seats);
+    const event = await addEventSeats(getRouteParam(req, 'id'), seats);
     res.status(200).json({ event });
   } catch (error) {
     next(error);
