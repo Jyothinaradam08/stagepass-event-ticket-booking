@@ -10,6 +10,7 @@ frontend/dist/
 coverage/
 backend/coverage/
 frontend/coverage/
+*.tsbuildinfo
 
 # Environment variables
 .env
