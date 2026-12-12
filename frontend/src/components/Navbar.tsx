@@ -128,7 +128,11 @@ export function Navbar() {
                   My Bookings
                 </NavLink>
                 {isAdmin && (
-                  <NavLink to="/admin" className={navLinkClass} onClick={() => setMobileOpen(false)}>
+                  <NavLink
+                    to="/admin"
+                    className={navLinkClass}
+                    onClick={() => setMobileOpen(false)}
+                  >
                     Admin Dashboard
                   </NavLink>
                 )}

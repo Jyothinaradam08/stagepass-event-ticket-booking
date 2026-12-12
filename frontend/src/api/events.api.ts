@@ -16,8 +16,10 @@ export async function searchEventsApi(params: EventSearchParams): Promise<EventI
   if (params.category && params.category !== 'All') cleanParams.category = params.category;
   if (params.startDate) cleanParams.startDate = new Date(params.startDate).toISOString();
   if (params.endDate) cleanParams.endDate = new Date(params.endDate).toISOString();
-  if (params.minPrice !== undefined && params.minPrice !== '') cleanParams.minPrice = params.minPrice;
-  if (params.maxPrice !== undefined && params.maxPrice !== '') cleanParams.maxPrice = params.maxPrice;
+  if (params.minPrice !== undefined && params.minPrice !== '')
+    cleanParams.minPrice = params.minPrice;
+  if (params.maxPrice !== undefined && params.maxPrice !== '')
+    cleanParams.maxPrice = params.maxPrice;
   if (params.includePast) cleanParams.includePast = 'true';
 
   const { data } = await apiClient.get<{ events: EventItem[] }>('/events/search', {

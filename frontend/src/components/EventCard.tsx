@@ -38,9 +38,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
 
       <div className="flex flex-1 flex-col p-5">
         <Link to={`/events/${event.id}`} className="hover:text-brand-600">
-          <h3 className="line-clamp-2 text-lg font-bold text-slate-900 transition">
-            {event.name}
-          </h3>
+          <h3 className="line-clamp-2 text-lg font-bold text-slate-900 transition">{event.name}</h3>
         </Link>
 
         <div className="mt-3 space-y-2 text-sm text-slate-600">

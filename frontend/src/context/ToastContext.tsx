@@ -34,10 +34,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div
-        aria-live="polite"
-        className="fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2"
-      >
+      <div aria-live="polite" className="fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2">
         {toasts.map((toast) => {
           const styles =
             toast.type === 'success'
@@ -46,11 +43,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 ? 'border-rose-200 bg-rose-50 text-rose-900'
                 : 'border-indigo-200 bg-indigo-50 text-indigo-900';
           const Icon =
-            toast.type === 'success'
-              ? CheckCircle2
-              : toast.type === 'error'
-                ? AlertCircle
-                : Info;
+            toast.type === 'success' ? CheckCircle2 : toast.type === 'error' ? AlertCircle : Info;
           return (
             <div
               key={toast.id}

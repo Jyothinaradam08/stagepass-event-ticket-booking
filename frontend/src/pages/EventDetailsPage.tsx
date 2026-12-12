@@ -210,7 +210,10 @@ export function EventDetailsPage() {
 
           <form onSubmit={handleBook} className="mt-6 space-y-5">
             <div>
-              <label htmlFor="detail-ticket-qty" className="block text-sm font-semibold text-slate-700">
+              <label
+                htmlFor="detail-ticket-qty"
+                className="block text-sm font-semibold text-slate-700"
+              >
                 Select Tickets
               </label>
               <div className="mt-2 flex items-center gap-3">

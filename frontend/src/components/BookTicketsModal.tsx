@@ -26,10 +26,7 @@ export function BookTicketsModal({ event, onClose, onSuccess }: BookTicketsModal
     setSubmitting(true);
     try {
       const booking = await bookTicketsApi(event.id, tickets);
-      showToast(
-        `Confirmed ${booking.tickets} ticket(s) for ${event.name}!`,
-        'success',
-      );
+      showToast(`Confirmed ${booking.tickets} ticket(s) for ${event.name}!`, 'success');
       onSuccess(booking);
     } catch (err) {
       const message = extractErrorMessage(err, 'Could not complete booking');

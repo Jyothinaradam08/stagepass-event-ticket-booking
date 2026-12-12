@@ -35,11 +35,9 @@ export async function createTestUser(options?: {
     },
   });
 
-  const token = jwt.sign(
-    { userId: user.id, email: user.email, role: user.role },
-    env.jwtSecret,
-    { expiresIn: '1d' },
-  );
+  const token = jwt.sign({ userId: user.id, email: user.email, role: user.role }, env.jwtSecret, {
+    expiresIn: '1d',
+  });
 
   return { user, token };
 }

@@ -65,7 +65,9 @@ export async function bookEventTickets(
     }
 
     if (new Date(lockedEvent.date_time) <= new Date()) {
-      throw new BadRequestError('Cannot book tickets for an event that has already started or passed');
+      throw new BadRequestError(
+        'Cannot book tickets for an event that has already started or passed',
+      );
     }
 
     if (lockedEvent.available_seats < tickets) {

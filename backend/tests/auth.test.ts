@@ -155,9 +155,7 @@ describe('Authentication & Authorization API', () => {
       });
 
       const token = registerRes.body.token;
-      const meRes = await request(app)
-        .get('/api/auth/me')
-        .set('Authorization', `Bearer ${token}`);
+      const meRes = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${token}`);
 
       expect(meRes.status).toBe(200);
       expect(meRes.body.user).toMatchObject({

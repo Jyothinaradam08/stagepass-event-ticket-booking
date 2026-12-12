@@ -106,7 +106,12 @@ describe('Bookings & Cancellation API', () => {
         },
       });
 
-      for (const badPayload of [{ tickets: 0 }, { tickets: -2 }, { tickets: 1.5 }, { tickets: '2' }]) {
+      for (const badPayload of [
+        { tickets: 0 },
+        { tickets: -2 },
+        { tickets: 1.5 },
+        { tickets: '2' },
+      ]) {
         const res = await request(app)
           .post(`/api/events/${event.id}/book`)
           .set('Authorization', `Bearer ${userToken}`)
@@ -369,7 +374,9 @@ describe('Bookings & Cancellation API', () => {
       expect(cancelRes.status).toBe(400);
       expect(cancelRes.body.message).toMatch(/started|past/i);
 
-      const untouchedBooking = await prisma.booking.findUnique({ where: { id: existingBooking.id } });
+      const untouchedBooking = await prisma.booking.findUnique({
+        where: { id: existingBooking.id },
+      });
       expect(untouchedBooking!.status).toBe(BookingStatus.CONFIRMED);
     });
   });

@@ -1,13 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  CalendarCheck,
-  ShieldCheck,
-  Sparkles,
-  Ticket,
-  Zap,
-} from 'lucide-react';
+import { ArrowRight, CalendarCheck, ShieldCheck, Sparkles, Ticket, Zap } from 'lucide-react';
 import { getEventsApi } from '../api/events.api';
 import { BookTicketsModal } from '../components/BookTicketsModal';
 import { EventCard } from '../components/EventCard';
@@ -131,7 +124,9 @@ export function HomePage() {
               {EVENT_CATEGORIES.map((category) => (
                 <Link
                   key={category}
-                  to={isAuthenticated ? `/events?category=${encodeURIComponent(category)}` : '/login'}
+                  to={
+                    isAuthenticated ? `/events?category=${encodeURIComponent(category)}` : '/login'
+                  }
                   className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-white/15"
                 >
                   {category}

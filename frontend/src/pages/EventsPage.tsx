@@ -87,9 +87,7 @@ export function EventsPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-            Upcoming Events
-          </h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Upcoming Events</h1>
           <p className="mt-1 text-sm text-slate-600">
             Search by event name or venue, filter by category, dates, and price range.
           </p>
@@ -157,7 +155,10 @@ export function EventsPage() {
         {showFilters && (
           <div className="mt-5 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label htmlFor="filter-start-date" className="block text-xs font-semibold text-slate-600">
+              <label
+                htmlFor="filter-start-date"
+                className="block text-xs font-semibold text-slate-600"
+              >
                 From Date
               </label>
               <input
@@ -170,7 +171,10 @@ export function EventsPage() {
             </div>
 
             <div>
-              <label htmlFor="filter-end-date" className="block text-xs font-semibold text-slate-600">
+              <label
+                htmlFor="filter-end-date"
+                className="block text-xs font-semibold text-slate-600"
+              >
                 To Date
               </label>
               <input
@@ -183,7 +187,10 @@ export function EventsPage() {
             </div>
 
             <div>
-              <label htmlFor="filter-min-price" className="block text-xs font-semibold text-slate-600">
+              <label
+                htmlFor="filter-min-price"
+                className="block text-xs font-semibold text-slate-600"
+              >
                 Min Price ($)
               </label>
               <input
@@ -198,7 +205,10 @@ export function EventsPage() {
             </div>
 
             <div>
-              <label htmlFor="filter-max-price" className="block text-xs font-semibold text-slate-600">
+              <label
+                htmlFor="filter-max-price"
+                className="block text-xs font-semibold text-slate-600"
+              >
                 Max Price ($)
               </label>
               <input
@@ -252,11 +262,7 @@ export function EventsPage() {
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {events.map((event) => (
-            <EventCard
-              key={event.id}
-              event={event}
-              onBookClick={(ev) => setSelectedEvent(ev)}
-            />
+            <EventCard key={event.id} event={event} onBookClick={(ev) => setSelectedEvent(ev)} />
           ))}
         </div>
       )}

@@ -44,7 +44,11 @@ export function errorHandler(
     }
   }
 
-  if (err instanceof SyntaxError && 'status' in err && (err as { status?: number }).status === 400) {
+  if (
+    err instanceof SyntaxError &&
+    'status' in err &&
+    (err as { status?: number }).status === 400
+  ) {
     res.status(400).json({ message: 'Malformed JSON request payload' });
     return;
   }

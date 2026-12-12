@@ -246,10 +246,10 @@ npm run build:frontend
 ### Latest Verified Test Results
 - **Backend (`vitest` + `supertest` against PostgreSQL `event_booking_test`)**:
   - **3 test files, 31/31 tests passing** (`auth.test.ts`: 10, `events.test.ts`: 11, `bookings.test.ts`: 10 — including `Promise.all` concurrent overbooking prevention).
-  - **Coverage**: **89.65%** statements / **95.65%** functions (`auth`: 96.63%, `bookings`: 95.20%, `events`: 90.15%).
+  - **Coverage**: **89.25%** statements / **95.65%** functions (`auth`: 96.63%, `bookings`: 95.26%, `events`: 90.18%).
 - **Frontend (`vitest` + React Testing Library + `jsdom`)**:
   - **4 test files, 11/11 tests passing** (`authFlow.test.tsx`, `eventsAndBooking.test.tsx`, `bookingsAndAdmin.test.tsx`, `pagesAndAdminForms.test.tsx`).
-  - **Coverage**: **74.70%** statements overall (`components`: 83.09%, `pages`: 81.99%, `context`: 84.80%).
+  - **Coverage**: **74.17%** statements overall (`components`: 82.50%, `pages`: 81.27%, `context`: 86.55%).
 
 ---
 

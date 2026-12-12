@@ -64,7 +64,8 @@ export function AddSeatsModal({ event, onClose, onUpdated }: AddSeatsModalProps)
         </div>
 
         <p className="mt-3 text-sm text-slate-600">
-          Current available seats: <strong className="text-slate-900">{event.availableSeats}</strong>
+          Current available seats:{' '}
+          <strong className="text-slate-900">{event.availableSeats}</strong>
         </p>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">

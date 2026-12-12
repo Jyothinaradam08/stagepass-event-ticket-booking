@@ -39,10 +39,11 @@ export const createEventSchema = z.object({
     .min(0, 'Available seats cannot be negative'),
 });
 
-export const updateEventSchema = createEventSchema.partial().refine(
-  (data) => Object.keys(data).length > 0,
-  { message: 'At least one field must be provided to update' },
-);
+export const updateEventSchema = createEventSchema
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: 'At least one field must be provided to update',
+  });
 
 export const addSeatsSchema = z.object({
   seats: z
